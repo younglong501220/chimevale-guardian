@@ -124,7 +124,7 @@ class RetroAudioEngine {
     }
   }
 
-  // Calm Ohmu: Iconic nostalgic crystal chimes (Nausicaä soothing melody)
+  // Calm beast: crystal chimes
   public calm() {
     if (!this.soundEnabled) return;
     this.initCtx();
@@ -136,7 +136,7 @@ class RetroAudioEngine {
     });
   }
 
-  // Insect Whistle (蟲笛) spinning resonance sound
+  // Chime whistle resonance sound
   public insectWhistle() {
     if (!this.soundEnabled) return;
     this.initCtx();
@@ -176,7 +176,7 @@ class RetroAudioEngine {
     }
   }
 
-  // Ohmu enraged roar / alarm
+  // Startled beast roar / alarm
   public alarm() {
     if (!this.soundEnabled) return;
     this.playTone(180, 'sawtooth', 0.22, 0.2);
@@ -240,19 +240,19 @@ class RetroAudioEngine {
     this.playTone(987.77, 'square', 0.04, 0.08); // B5 blip
   }
 
-  // BGM Engine: Authentic 1984 8-Bit Nausicaä themed nostalgic chiptune
+  // BGM Engine: original 8-bit chiptune
   public startBgm() {
     if (this.musicInterval) return;
     this.isBgmPlaying = true;
     this.initCtx();
 
-    // 16-step melody loop based on Nausicaä "Legend of the Wind" style nostalgic modal theme
-    // D Minor modal: D4, F4, G4, A4, C5, D5...
+    // Original 32-step folk-style melody loop
+    
     const melody = [
-      440.00, 0, 523.25, 587.33, 659.25, 0, 587.33, 0,
-      523.25, 440.00, 392.00, 0, 440.00, 0, 0, 0,
-      587.33, 0, 659.25, 698.46, 783.99, 0, 659.25, 0,
-      587.33, 523.25, 440.00, 0, 523.25, 0, 0, 0
+      392.00, 0, 440.00, 523.25, 0, 440.00, 392.00, 0,
+      349.23, 392.00, 0, 293.66, 0, 0, 329.63, 0,
+      392.00, 0, 523.25, 0, 587.33, 523.25, 0, 440.00,
+      392.00, 0, 349.23, 329.63, 0, 293.66, 0, 0
     ];
 
     const bass = [

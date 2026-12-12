@@ -31,7 +31,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         }}
         className="text-base sm:text-lg font-bold tracking-wider text-[#72ff72] hover:text-[#a4eec0] transition-colors whitespace-nowrap glow-green text-left"
       >
-        風之谷：王蟲的襲擊 1984
+        風鈴谷守護者
       </button>
 
       {/* Zone 2: Clean navigation links */}

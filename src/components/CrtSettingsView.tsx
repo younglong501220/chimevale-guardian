@@ -150,7 +150,7 @@ export const CrtSettingsView: React.FC<CrtSettingsViewProps> = ({
           <div className="flex items-center justify-between">
             <div>
               <span className="text-xs text-[#a4eec0] font-bold block">音效通道 (SFX CHANNELS)</span>
-              <span className="text-[10px] text-[#528d63]">閃光彈、蟲笛、王蟲奔騰與防線撞擊音</span>
+              <span className="text-[10px] text-[#528d63]">花粉彈、風鈴笛、巨獸奔騰與防線撞擊音</span>
             </div>
             <button
               onClick={() => {

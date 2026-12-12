@@ -85,10 +85,10 @@ export default function App() {
             <div className="w-full max-w-4xl mt-3 p-3 bg-[#08100b] border border-[#1b3323] rounded text-xs text-[#8cfcb2] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
               <div>
                 <span className="text-[#ffe600] font-bold mr-1">飛行操作：</span>
-                <span>[WASD / 方向鍵] 移動滑翔翼「雨燕」 · [<span className="text-[#ffe600] font-bold">空白鍵 SPACE</span>] 投擲閃光彈 · [<span className="text-[#7ef9ff] font-bold">E 鍵</span>] 旋轉蟲笛</span>
+                <span>[WASD / 方向鍵] 移動滑翔翼「青嵐號」 · [<span className="text-[#ffe600] font-bold">空白鍵 SPACE</span>] 投擲花粉彈 · [<span className="text-[#7ef9ff] font-bold">E 鍵</span>] 風鈴笛</span>
               </div>
               <div className="text-[11px] text-[#558e65] shrink-0">
-                安撫紅眼王蟲（轉為蔚藍退回腐海），保衛左側風車防線！
+                安撫受驚的岩甲獸（眼睛轉綠後走回孢子林），保衛左側風車防線！
               </div>
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function App() {
       {/* Footer */}
       <footer className="w-full max-w-5xl mx-auto px-4 pt-4 border-t border-[#122116] flex flex-col sm:flex-row items-center justify-between text-xs text-[#487856] gap-2">
         <div>
-          <span>風之谷：王蟲的襲擊 (風の谷のナウシカ 王蟲の襲撃) · 1984 PC-8801 / MSX 紀念獻禮</span>
+          <span>風鈴谷守護者：岩甲獸大遷徙 · 原創 8-Bit 復古動作遊戲</span>
         </div>
         <div className="flex items-center gap-3">
           <span>Web Audio PSG 音源合成</span>

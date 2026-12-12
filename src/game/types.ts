@@ -1,20 +1,20 @@
 /**
- * Type definitions for Nausicaä 1984: Attack of the Ohmu
+ * Type definitions for Chimevale Guardian
  */
 
-export type OhmuType = 'STANDARD' | 'BABY' | 'ALPHA';
-export type OhmuState = 'ENRAGED' | 'CALM' | 'FLEEING';
+export type BeastType = 'STANDARD' | 'BABY' | 'ALPHA';
+export type BeastState = 'ENRAGED' | 'CALM' | 'FLEEING';
 
-export interface Ohmu {
+export interface Beast {
   id: string;
-  type: OhmuType;
+  type: BeastType;
   x: number;
   y: number;
   speed: number;
   baseSpeed: number;
   size: number;
   segments: number;
-  state: OhmuState;
+  state: BeastState;
   eyeTimer: number;
   legsTimer: number;
   calmProgress: number; // 0 (red) to 1 (pure deep blue / gold)

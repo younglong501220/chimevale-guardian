@@ -55,7 +55,7 @@ export const ManualView: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       {/* Retro Footnote */}
       <div className="mt-4 pt-3 border-t border-[#1c3524] flex items-center justify-between text-xs text-[#528d63]">
         <span>SYSTEM: NEC PC-8801mkII / MSX-ROM 32KB</span>
-        <span>© 1984 STUDIO GHIBLI / TOPCRAFT TRIBUTE</span>
+        <span>ORIGINAL 8-BIT GAME · CHIMEVALE GUARDIAN</span>
       </div>
     </div>
   );

@@ -6,10 +6,10 @@ export const SoundTestView: React.FC<{ onClose: () => void }> = ({ onClose }) =>
   const [lastPlayed, setLastPlayed] = useState<string>('NONE');
 
   const sfxList = [
-    { id: 'flare', label: '蟲笛閃光彈發射 (FLARE LAUNCH)', action: () => RetroAudio.flare() },
+    { id: 'flare', label: '花粉彈發射 (POLLEN LAUNCH)', action: () => RetroAudio.flare() },
     { id: 'explosion', label: '安撫閃光引爆 (FLASH EXPLODE)', action: () => RetroAudio.explosion() },
-    { id: 'calm', label: '王蟲平息晶片音 (CALM CHIME)', action: () => RetroAudio.calm() },
-    { id: 'whistle', label: '旋轉蟲笛共鳴 (INSECT WHISTLE)', action: () => RetroAudio.insectWhistle() },
+    { id: 'calm', label: '巨獸平靜晶片音 (CALM CHIME)', action: () => RetroAudio.calm() },
+    { id: 'whistle', label: '風鈴笛共鳴 (CHIME WHISTLE)', action: () => RetroAudio.insectWhistle() },
     { id: 'alarm', label: '防線告急警報 (ALARM SIREN)', action: () => RetroAudio.alarm() },
     { id: 'impact', label: '風車防線受撞 (WALL IMPACT)', action: () => RetroAudio.wallHit() },
     { id: 'victory', label: '波次勝利號角 (VICTORY FANFARE)', action: () => RetroAudio.victory() },

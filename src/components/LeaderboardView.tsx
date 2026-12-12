@@ -9,17 +9,17 @@ export const LeaderboardView: React.FC<{ onClose: () => void; currentHighScore: 
 
   useEffect(() => {
     try {
-      const data = localStorage.getItem('nausicaa_hall_of_fame');
+      const data = (localStorage.getItem('chimevale_hall_of_fame') ?? localStorage.getItem('nausicaa_hall_of_fame'));
       if (data) {
         setEntries(JSON.parse(data));
       } else {
         // Default historical arcade entries
         const defaults: HighScoreEntry[] = [
-          { name: 'NAUSICAÄ', score: 6200, wave: 5, date: '1984/03/11', title: '金色原野的奇蹟' },
-          { name: 'YUPA M.', score: 4850, wave: 4, date: '1984/03/15', title: '風之谷第一劍士' },
+          { name: 'TIRA', score: 6200, wave: 5, date: '1984/03/11', title: '花海奇蹟' },
+          { name: 'OREN', score: 4850, wave: 4, date: '1984/03/15', title: '風車守衛隊長' },
           { name: 'MITO_ENG', score: 3400, wave: 3, date: '1984/03/20', title: '巨型砲艇輪機長' },
-          { name: 'ASBEL_PE', score: 2600, wave: 2, date: '1984/04/01', title: '培吉特滑翔飛手' },
-          { name: 'KUSHANA', score: 1800, wave: 2, date: '1984/04/05', title: '多魯美奇亞第四親王' }
+          { name: 'MILO', score: 2600, wave: 2, date: '1984/04/01', title: '見習滑翔飛手' },
+          { name: 'BRANNA', score: 1800, wave: 2, date: '1984/04/05', title: '山谷商隊隊長' }
         ];
         if (currentHighScore > 1800) {
           defaults.unshift({
@@ -27,12 +27,12 @@ export const LeaderboardView: React.FC<{ onClose: () => void; currentHighScore: 
             score: currentHighScore,
             wave: 3,
             date: new Date().toLocaleDateString(),
-            title: '風之谷守護者'
+            title: '風鈴谷守護者'
           });
           defaults.sort((a, b) => b.score - a.score);
         }
         setEntries(defaults);
-        localStorage.setItem('nausicaa_hall_of_fame', JSON.stringify(defaults));
+        localStorage.setItem('chimevale_hall_of_fame', JSON.stringify(defaults));
       }
     } catch {
       // fallback
@@ -40,10 +40,10 @@ export const LeaderboardView: React.FC<{ onClose: () => void; currentHighScore: 
   }, [currentHighScore]);
 
   const clearScores = () => {
-    localStorage.removeItem('nausicaa_hall_of_fame');
-    localStorage.removeItem('nausicaa_high_score');
+    localStorage.removeItem('chimevale_hall_of_fame'); localStorage.removeItem('nausicaa_hall_of_fame');
+    localStorage.removeItem('chimevale_high_score'); localStorage.removeItem('nausicaa_high_score');
     setEntries([
-      { name: 'NAUSICAÄ', score: 5000, wave: 5, date: '1984/03/11', title: '金色原野的奇蹟' }
+      { name: 'TIRA', score: 5000, wave: 5, date: '1984/03/11', title: '花海奇蹟' }
     ]);
   };
 
@@ -51,7 +51,7 @@ export const LeaderboardView: React.FC<{ onClose: () => void; currentHighScore: 
     <div className="w-full max-w-4xl mx-auto bg-[#0a120c] border-2 border-[#3d6e4b] rounded-lg p-5 text-[#8efcb2] font-mono shadow-[0_0_30px_rgba(0,255,100,0.1)]">
       <div className="flex items-center justify-between pb-3 border-b border-[#2d5238] mb-4">
         <div className="flex items-center gap-3">
-          <span className="text-[#ffe600] text-xl font-bold">🏆 風之谷 功勳戰績榜 (HALL OF FAME)</span>
+          <span className="text-[#ffe600] text-xl font-bold">🏆 風鈴谷 功勳戰績榜 (HALL OF FAME)</span>
           <span className="text-xs text-[#528d63] hidden sm:inline">TOP PILOT ARCHIVES</span>
         </div>
         <button
