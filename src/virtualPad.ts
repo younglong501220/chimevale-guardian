@@ -59,7 +59,7 @@ export function mountVirtualPad(cfg: PadConfig): () => void {
     .vpad-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
       background:rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .05s}
     .vpad-btns{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--vpad-b,16px) + env(safe-area-inset-bottom));
-      display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;align-items:flex-end;gap:10px;max-width:200px;pointer-events:none}
+      display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;align-items:flex-end;gap:10px;max-width:220px;pointer-events:none}
     .vpad-btn{pointer-events:auto;touch-action:none;width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,.55);
       background:var(--c,rgba(30,41,59,.55));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
       font-weight:800;font-size:15px;line-height:1.05;box-shadow:0 3px 10px rgba(0,0,0,.35);padding:0}
