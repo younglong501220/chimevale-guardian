@@ -132,7 +132,7 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-[#08110b]/95 border-t border-[#1e3827] py-2 px-3 flex items-center justify-around z-40 backdrop-blur">
+      <div data-bottom-nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#08110b]/95 border-t border-[#1e3827] py-2 px-3 flex items-center justify-around z-40 backdrop-blur">
         <button
           onClick={() => {
             RetroAudio.uiClick();

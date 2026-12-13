@@ -1,3 +1,4 @@
+import { mountVirtualPad } from '../virtualPad';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { RetroAudio } from '../audio/retroAudio';
 import {
@@ -316,11 +317,39 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
+
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
     };
   }, [startGame, triggerFlare, triggerWhistle]);
+
+  useEffect(() => {
+    // 手機虛擬搖桿：左邊飛行，右邊花粉彈（也用來開始遊戲）與風鈴笛
+    const unmountPad = mountVirtualPad({
+      joystick: {
+        up: { key: 'ArrowUp', code: 'ArrowUp' },
+        down: { key: 'ArrowDown', code: 'ArrowDown' },
+        left: { key: 'ArrowLeft', code: 'ArrowLeft' },
+        right: { key: 'ArrowRight', code: 'ArrowRight' },
+      },
+      buttons: [
+        { label: '風鈴笛', sub: 'E', key: 'e', code: 'KeyE', color: 'rgba(16,52,58,.75)' },
+        { label: '花粉彈', sub: '出擊／發射', key: ' ', code: 'Space', primary: true, color: 'rgba(90,77,18,.8)' },
+      ],
+      visibleWhen: () => {
+        const c = canvasRef.current;
+        return !!c && c.isConnected && c.getBoundingClientRect().width > 0;
+      },
+      // 直向時避開底部導覽列
+      bottomOffset: () => {
+        const nav = document.querySelector<HTMLElement>('[data-bottom-nav]');
+        const h = nav ? nav.getBoundingClientRect().height : 0;
+        return h > 0 ? h + 12 : 16;
+      },
+    });
+    return unmountPad;
+  }, []);
 
   // Init spores once
   useEffect(() => {
@@ -1248,16 +1277,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     };
   }, [checkSaveHighScore]);
 
-  // Touch handlers for mobile
-  const handleTouchMove = (direction: 'UP' | 'DOWN' | 'LEFT' | 'RIGHT', isPressed: boolean) => {
-    RetroAudio.userGesture();
-    const k = stateRef.current.keys;
-    if (direction === 'UP') k['ArrowUp'] = isPressed;
-    if (direction === 'DOWN') k['ArrowDown'] = isPressed;
-    if (direction === 'LEFT') k['ArrowLeft'] = isPressed;
-    if (direction === 'RIGHT') k['ArrowRight'] = isPressed;
-  };
-
   // Palette Filter Class
   const getPaletteFilterClass = () => {
     switch (paletteMode) {
@@ -1314,97 +1333,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         </div>
       </div>
 
-      {/* Touch Controls Bar (for mobile & touch devices) */}
-      <div className="w-full max-w-[760px] mt-4 flex items-center justify-between gap-4 px-2 select-none md:hidden">
-        {/* Virtual D-Pad */}
-        <div className="grid grid-cols-3 gap-1 w-36 h-36">
-          <div />
-          <button
-            type="button"
-            className="arcade-btn bg-[#182e22] active:bg-[#2e593d] border border-[#3e7d54] text-[#72ff72] flex items-center justify-center font-bold text-lg rounded"
-            onTouchStart={() => handleTouchMove('UP', true)}
-            onTouchEnd={() => handleTouchMove('UP', false)}
-            onMouseDown={() => handleTouchMove('UP', true)}
-            onMouseUp={() => handleTouchMove('UP', false)}
-            aria-label="向上飛行"
-          >
-            ▲
-          </button>
-          <div />
-          <button
-            type="button"
-            className="arcade-btn bg-[#182e22] active:bg-[#2e593d] border border-[#3e7d54] text-[#72ff72] flex items-center justify-center font-bold text-lg rounded"
-            onTouchStart={() => handleTouchMove('LEFT', true)}
-            onTouchEnd={() => handleTouchMove('LEFT', false)}
-            onMouseDown={() => handleTouchMove('LEFT', true)}
-            onMouseUp={() => handleTouchMove('LEFT', false)}
-            aria-label="向左飛行"
-          >
-            ◀
-          </button>
-          <div className="bg-[#0b1510] border border-[#1b3524] rounded flex items-center justify-center text-[10px] text-[#4e9c68]">
-            KITE
-          </div>
-          <button
-            type="button"
-            className="arcade-btn bg-[#182e22] active:bg-[#2e593d] border border-[#3e7d54] text-[#72ff72] flex items-center justify-center font-bold text-lg rounded"
-            onTouchStart={() => handleTouchMove('RIGHT', true)}
-            onTouchEnd={() => handleTouchMove('RIGHT', false)}
-            onMouseDown={() => handleTouchMove('RIGHT', true)}
-            onMouseUp={() => handleTouchMove('RIGHT', false)}
-            aria-label="向右飛行"
-          >
-            ▶
-          </button>
-          <div />
-          <button
-            type="button"
-            className="arcade-btn bg-[#182e22] active:bg-[#2e593d] border border-[#3e7d54] text-[#72ff72] flex items-center justify-center font-bold text-lg rounded"
-            onTouchStart={() => handleTouchMove('DOWN', true)}
-            onTouchEnd={() => handleTouchMove('DOWN', false)}
-            onMouseDown={() => handleTouchMove('DOWN', true)}
-            onMouseUp={() => handleTouchMove('DOWN', false)}
-            aria-label="向下飛行"
-          >
-            ▼
-          </button>
-          <div />
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex items-center gap-3">
-          {/* Whistle Button */}
-          <button
-            type="button"
-            onClick={triggerWhistle}
-            disabled={whistleCdRatio > 0}
-            className={`arcade-btn flex flex-col items-center justify-center w-20 h-20 rounded-full border-2 text-xs font-bold transition-transform ${
-              whistleCdRatio > 0
-                ? 'bg-[#152024] border-[#2c444c] text-gray-500 opacity-60'
-                : 'bg-[#10343a] border-[#22d3ee] text-[#7ef9ff] active:scale-95 shadow-[0_0_15px_rgba(34,211,238,0.3)]'
-            }`}
-          >
-            <span>風鈴笛</span>
-            <span className="text-[10px] mt-0.5">{whistleCdRatio > 0 ? 'CD' : 'E KEY'}</span>
-          </button>
-
-          {/* Flash Flare Button */}
-          <button
-            type="button"
-            onClick={() => {
-              if (gameState === 'TITLE' || gameState === 'GAMEOVER' || gameState === 'VICTORY') {
-                startGame();
-              } else {
-                triggerFlare();
-              }
-            }}
-            className="arcade-btn flex flex-col items-center justify-center w-24 h-24 rounded-full border-2 border-[#ffe600] bg-[#3a320c] active:bg-[#594d12] text-[#ffe600] text-sm font-bold active:scale-95 shadow-[0_0_20px_rgba(255,230,0,0.35)]"
-          >
-            <span>{gameState === 'PLAYING' ? '花粉彈' : '出擊'}</span>
-            <span className="text-[10px] text-[#ffea70] mt-0.5">SPACE</span>
-          </button>
-        </div>
-      </div>
     </div>
   );
 };

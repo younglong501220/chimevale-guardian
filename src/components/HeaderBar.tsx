@@ -22,7 +22,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   onToggleMusic
 }) => {
   return (
-    <header className="w-full max-w-5xl mx-auto flex items-center justify-between px-4 py-3 border-b border-[#1f3827] bg-[#070b08]/95 backdrop-blur-sm sticky top-0 z-50">
+    <header data-lf="static" className="w-full max-w-5xl mx-auto flex items-center justify-between px-4 py-3 border-b border-[#1f3827] bg-[#070b08]/95 backdrop-blur-sm sticky top-0 z-50">
       {/* Zone 1: Single text element wordmark */}
       <button
         onClick={() => {
