@@ -1274,7 +1274,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     <div className="flex flex-col items-center w-full max-w-4xl mx-auto">
       {/* CRT Screen Housing */}
       <div
-        className={`relative overflow-hidden rounded-lg border-4 border-[#243329] bg-black shadow-[0_0_40px_rgba(0,255,120,0.15)] ${
+        data-lf="frame" className={`relative overflow-hidden rounded-lg border-4 border-[#243329] bg-black shadow-[0_0_40px_rgba(0,255,120,0.15)] ${
           crtCurvature ? 'rounded-2xl crt-vignette' : ''
         }`}
       >
