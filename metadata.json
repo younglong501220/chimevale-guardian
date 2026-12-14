@@ -1,6 +1,0 @@
-{
-  "name": "風鈴谷守護者：岩甲獸大遷徙 (Chimevale Guardian)",
-  "description": "8-Bit 復古風格的原創守護防線動作遊戲：乘著風箏滑翔翼，用花粉彈安撫受驚的岩甲獸，守住風鈴谷的風車。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
